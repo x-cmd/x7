@@ -119,12 +119,29 @@ ___x_cmd_claude_setting_locate_or_create_(){
     ___x_cmd_claude_projectroot_
     project_root="$x_"
 
-    if [ ! -f "$project_root/$settings_file" ] && [ ! -d "$project_root/.claude" ]; then
-        claude:info "Cannot find .claude folder in $project_root"
-        claude:info "Will create .claude folder in $project_root"
-    fi
+    #   Prefer the nearest .claude inside the project -- a monorepo sub-package
+    #   may have its own, and Claude Code reads the settings of the cwd and of
+    #   its parents up to the project root. The search stops at the project
+    #   root, so $HOME/.claude -- the *user* config dir -- is never picked up.
 
     x_="$project_root/$settings_file"
+
+    local cur="$PWD"
+    local parent=""
+    while [ "$cur" != "$project_root" ]; do
+        if [ -f "$cur/$settings_file" ] || [ -d "$cur/.claude" ]; then
+            x_="$cur/$settings_file"
+            break
+        fi
+        parent="${cur%/*}"
+        [ "$parent" != "$cur" ] || break
+        cur="$parent"
+    done
+
+    if [ ! -f "$x_" ] && [ ! -d "${x_%/*}" ]; then
+        claude:info "Cannot find .claude folder in ${x_%/*}"
+        claude:info "Will create .claude folder in ${x_%/*}"
+    fi
 
     [ -f "$x_" ] || {
         ___x_cmd mkdirp "${x_%/*}" || {
@@ -141,6 +158,18 @@ ___x_cmd_claude_setting_locate_(){
     local project_root=""
     ___x_cmd_claude_projectroot_
     project_root="$x_"
+
+    local cur="$PWD"
+    local parent=""
+    while [ "$cur" != "$project_root" ]; do
+        if [ -f "$cur/$settings_file" ]; then
+            x_="$cur/$settings_file"
+            return 0
+        fi
+        parent="${cur%/*}"
+        [ "$parent" != "$cur" ] || break
+        cur="$parent"
+    done
 
     [ -f "$project_root/$settings_file" ] || return 1
     x_="$project_root/$settings_file"

@@ -42,7 +42,7 @@ bc4a1f902eaa7b5f52363b9709d145c8bda69563 cfgy main NULL
 1060e48a7e26433525f2565155c445a3baef396a chat main NULL
 f6dc2b9a3d215055dd34e31eb47e2ac752300d69 choco main NULL
 7fb8a197d14114aa637d4f4e8e6b9aa6c1595cc1 cht main NULL
-7cbaf80948cffb6c8aa0d0cf240e3e93db5019ed claude main NULL
+65d97c0a827b900af746131cff096916a97d3a7c claude main NULL
 4ca53c7d56e4bca9705ed6d0577b0916f389d269 claw main NULL
 abd66bd7742c8ca6dec854db87b77d510023283c clawhub main NULL
 cf589a7729dc590b084c2390036c04767fbd4ef9 cleanup main NULL
