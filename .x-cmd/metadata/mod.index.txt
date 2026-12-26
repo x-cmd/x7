@@ -277,7 +277,7 @@ e1ffc765994da598731eec3cb09dd85128dd4b0b proxy main NULL
 59c6cbbffaa44470298eeeb3d870be02625c2a42 prta main NULL
 02c4bbeae3795efe0bf1d0cf47086cf140d67ea7 ps main NULL
 c94821faa9ee45940fae24916d99a3184df59fe4 pwd main NULL
-8e9f3b7a23cdea8577bcb6fc18596eb234a9f72f pwsh main NULL
+919c020bcf18e347c5f66e30bd06b30d4e702905 pwsh main NULL
 8da3f28c0565835edf2d17a7a21594543114c5c1 python main NULL
 10e43ba0160f89bf507c9326c914f81f659ca2fd qr main NULL
 91a3c8525500f34b05a0a68869bbfe655c61caa3 qywx main NULL
